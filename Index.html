@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Addis Bingo</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    body {
+      background: #101827;
+      color: white;
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding: 20px;
+    }
+    h1 { color: #f5c542; }
+    button {
+      background: #f5c542;
+      border: none;
+      padding: 15px 30px;
+      border-radius: 12px;
+      font-size: 18px;
+      font-weight: bold;
+      margin: 10px;
+    }
+    .card {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+      max-width: 350px;
+      margin: 20px auto;
+    }
+    .cell {
+      background: white;
+      color: #101827;
+      padding: 14px 0;
+      border-radius: 8px;
+      font-weight: bold;
+    }
+    .header {
+      background: #f5c542;
+    }
+  </style>
+</head>
+<body>
+  <h1>🎱 ADDIS BINGO</h1>
+  <p>Welcome to Addis Bingo!</p>
+
+  <button onclick="startGame()">PLAY BINGO</button>
+
+  <div id="status">Ready to play?</div>
+  <div class="card" id="board"></div>
+
+  <script>
+    const tg = window.Telegram.WebApp;
+    tg.ready();
+    tg.expand();
+
+    function startGame() {
+      const card = [];
+
+      for (let col = 0; col < 5; col++) {
+        const min = col * 15 + 1;
+        const nums = [];
+
+        while (nums.length < 5) {
+          const n = Math.floor(Math.random() * 15) + min;
+          if (!nums.includes(n)) nums.push(n);
+        }
+
+        card.push(nums);
+      }
+
+      card[2][2] = "FREE";
+
+      const board = document.getElementById("board");
+      board.innerHTML = "";
+
+      ["B","I","N","G","O"].forEach(letter => {
+        board.innerHTML += `<div class="cell header">${letter}</div>`;
+      });
+
+      for (let row = 0; row < 5; row++) {
+        for (let col = 0; col < 5; col++) {
+          board.innerHTML += `<div class="cell">${card[col][row]}</div>`;
+        }
+      }
+
+      document.getElementById("status").innerText =
+        "Your Bingo card is ready!";
+    }
+  </script>
+</body>
+</html>
